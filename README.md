@@ -2,13 +2,15 @@
 
 # Calyx · api
 
-**The public Shield API: pool state, batches, orders and relayer quotes.**
+**The public Calyx APIs: Shield and Privacy Baskets state, batches and relayer quotes.**
 
 [calyx.markets](https://calyx.markets) · [interfaces](https://github.com/calyxmarkets/interfaces)
 
 </div>
 
 ---
+
+## Shield
 
 Base URL: `https://api-production-cc1fd390.up.railway.app/v1/shield-pool`
 
@@ -27,11 +29,26 @@ Read-only, no key needed. Rate limited per IP.
 | `GET /settler` | Settler, indexer and relayer health |
 | `GET /relay/quote?kind=&asset=` | Relayer address and fee for `transfer`, `withdraw` or `order` |
 
+## Privacy Baskets
+
+Indexer: `https://pb-indexer.calyx.markets/v1/privacy-baskets` · Relayer: `https://pb-relayer.calyx.markets/v1/privacy-baskets`
+
+| Endpoint | Returns |
+| --- | --- |
+| `GET /state` (indexer) | The vault's baskets with their recipes, leaves with ciphertexts, nullifiers, orders and batches |
+| `GET /health` (indexer) | Synced block and lag |
+| `GET /relayer/quote` (relayer) | Relayer address and fee for an order or withdrawal |
+| `GET /relayer/health` (relayer) | Relayer wallet and balance state |
+
+The proving files are served next to the indexer at `https://pb-indexer.calyx.markets/zk/privacy-baskets/` and are
+checked against their sha256 by the app before use.
+
 ## Examples
 
 ```bash
 curl https://api-production-cc1fd390.up.railway.app/v1/shield-pool/meta
 curl "https://api-production-cc1fd390.up.railway.app/v1/shield-pool/batches?pairId=0&limit=5"
+curl https://pb-indexer.calyx.markets/v1/privacy-baskets/state
 ```
 
 More in [`examples/`](examples).
